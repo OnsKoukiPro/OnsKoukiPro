@@ -52,6 +52,11 @@ FEATURED = [  # (slug, eyebrow, title, text, tech, url, badge)
      "55 commits upstream: data pipelines, roles, Keycloak auth, translations.",
      "Next.js · Django · Airflow · Druid · Superset · Keycloak",
      "https://github.com/Speedykom/SpeedyMesh_Ecosystem-Regional-Pandemic-Analytics/commits?author=OnsKoukiPro", "OPEN SOURCE"),
+    ("twintree", "RUST · FILESYSTEMS", "TwinTree",
+     "Two directory trees change independently. Track what changed, detect conflicts, "
+     "and preview a dependency-ordered reconciliation plan. User files stay untouched.",
+     "Rust · SQLite · BLAKE3 · three-way reconciliation",
+     f"https://github.com/{USER}/TwinTree", None),
 ]
 WORK = [
     ("model", "FORECASTING", "claritychains-model",
@@ -453,6 +458,13 @@ def heading(theme, index, name, plain, accent, note):
 def glyph(slug, t):
     """Small looping line drawing that hints at each project, in a 64×64 box."""
     ink, muted = t["ink"], t["muted"]
+    if slug == "twintree":  # two independent trees, with observations crossing between them
+        return (f'<path d="M8 8V56M8 20H23M8 44H23M56 8V56M41 20H56M41 44H56" stroke="{ink}" stroke-width="1"/>'
+                f'<path d="M23 20H41M23 44H41" stroke="{t["acc"]}" stroke-width="0.8"/>'
+                f'<circle r="1.5" fill="{t["acc"]}"><animateMotion path="M23 20H41" dur="4s" repeatCount="indefinite"/></circle>'
+                f'<circle r="1.5" fill="{t["acc"]}"><animateMotion path="M41 44H23" dur="4s" begin="1s" repeatCount="indefinite"/></circle>'
+                + ''.join(f'<rect x="{x-2}" y="{y-2}" width="4" height="4" fill="{t["bg"]}" stroke="{ink}" stroke-width="0.8"/>'
+                          for x,y in [(8,8),(8,56),(56,8),(56,56),(23,20),(41,20),(23,44),(41,44)]))
     if slug == "claritychains":  # linked rings turning
         rings = "".join(f'<circle cx="{32 + 10 * math.cos(k * 2.094):.1f}" cy="{32 + 10 * math.sin(k * 2.094):.1f}" r="12" stroke="{ink}" stroke-width="0.9"/>' for k in range(3))
         return (f'<circle cx="32" cy="32" r="29" stroke="{muted}" stroke-width="0.5" stroke-dasharray="1.5 3"/>'
