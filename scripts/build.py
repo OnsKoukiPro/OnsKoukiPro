@@ -76,7 +76,7 @@ WORK = [
 
 LINKS = [
     ("twin", "Meet my digital twin", "https://onskouki.com", True),
-    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/ons-kouki/", False),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/ons-kouki/", True),
     ("email", "Email", "mailto:ons.koukipro@gmail.com", False),
     ("gitlab", "GitLab", "https://gitlab.com/OnsKoukiPro", False),
 ]
@@ -641,7 +641,7 @@ def build():
             (ASSETS / f"{name}-{theme}.svg").write_text(content, encoding="utf-8")
 
     # GitHub caches images hard: change the query string only when the content changes
-    v = f"{total}-t13"
+    v = f"{total}-t14"
     scale = 830 / W  # README column width in px over the SVG viewBox width
     buttons = "\n  ".join(f'<a href="{url}">{picture(f"button-{slug}", text, v, str(round(widths[slug] * scale)))}</a>'
                           for slug, text, url, _ in LINKS)
