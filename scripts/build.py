@@ -75,7 +75,8 @@ WORK = [
 ]
 
 LINKS = [
-    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/ons-kouki/", True),
+    ("twin", "Meet my digital twin", "https://onskouki.com", True),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/ons-kouki/", False),
     ("email", "Email", "mailto:ons.koukipro@gmail.com", False),
     ("gitlab", "GitLab", "https://gitlab.com/OnsKoukiPro", False),
 ]
@@ -393,13 +394,24 @@ def button(theme, text, filled, i):
     text = text.upper()
     width = round(mono_width(text, size, sp) + 112)
     fill, color = (t["ink"], t["bg"]) if filled else ("none", t["ink"])
-    if label_text in ICONS:
+    stroke = t["ink"]
+    if label_text == "Meet my digital twin":
+        fill, color, stroke = t["acc"], t["bg"], t["acc"]
+        dots = "".join(
+            f'<circle cx="{26 + j * 5}" cy="26" r="1.2" fill="{color}">'
+            f'<animate attributeName="opacity" values="1;0.3;1" dur="1.8s" '
+            f'begin="{j * 0.2}s" repeatCount="indefinite"/></circle>'
+            for j in range(3)
+        )
+        icon = (f'<path d="M22 18 H40 V31 H31 L26 35 V31 H22 Z" stroke="{color}" '
+                f'stroke-width="1.3" stroke-linejoin="round"/>{dots}')
+    elif label_text in ICONS:
         icon = f'<path transform="translate(22 17) scale(0.75)" d="{ICONS[label_text]}" fill="{color}"/>'
     else:  # envelope
         icon = (f'<path d="M22.5 19.5 H39.5 V32.5 H22.5 Z M22.5 19.5 L31 26.5 L39.5 19.5" stroke="{color}" '
                 f'stroke-width="1.3" stroke-linejoin="round"/>')
     hop = f'values="0 0;3 -3;0 0;0 0" keyTimes="0;0.05;0.1;1" dur="5s" begin="{2 + i * 1.6:.1f}s" repeatCount="indefinite"'
-    key = f"""<rect x="4.5" y="4.5" width="{width - 9}" height="{h - 9}" fill="{fill}" stroke="{t["ink"]}" stroke-width="1"/>
+    key = f"""<rect x="4.5" y="4.5" width="{width - 9}" height="{h - 9}" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
 {icon}
 {mono(text, 52, 31, size, color, 400, spacing=sp)}
 <g transform="translate({width - 40} 18)"><path d="M2 14 L14 2 M5 2 H14 V11" stroke="{color}" stroke-width="1.4" stroke-linecap="square">
@@ -629,7 +641,7 @@ def build():
             (ASSETS / f"{name}-{theme}.svg").write_text(content, encoding="utf-8")
 
     # GitHub caches images hard: change the query string only when the content changes
-    v = f"{total}-t12"
+    v = f"{total}-t13"
     scale = 830 / W  # README column width in px over the SVG viewBox width
     buttons = "\n  ".join(f'<a href="{url}">{picture(f"button-{slug}", text, v, str(round(widths[slug] * scale)))}</a>'
                           for slug, text, url, _ in LINKS)
