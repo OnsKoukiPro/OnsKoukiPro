@@ -35,7 +35,7 @@ THEMES = {
 
 ROLE = "ICT Engineer"
 ROLE_TAIL = ", and many other things"
-WORDS = ["dream it", "design it", "build it", "train it", "ship it", "scale it"]
+WORDS = ["think it", "design it", "build it", "train it", "ship it", "scale it"]
 
 PLACES = [  # (label or None, label side, latitude, longitude): where I've worked
     ("OSLO", 1, 59.91, 10.75), ("AACHEN", -1, 50.78, 6.08), (None, 1, 49.59, 11.0), (None, 1, 49.25, 10.83),

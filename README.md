@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/top-dark.svg?v=3965-t14"><img src="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/top-light.svg?v=3965-t14" alt="Ons Kouki · 3965 contributions" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/hero-dark.svg?v=3965-t14"><img src="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/hero-light.svg?v=3965-t14" alt="Ons Kouki, ICT Engineer. Idea to production: dream it, design it, build it, train it, ship it, scale it." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/hero-dark.svg?v=3965-t14"><img src="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/hero-light.svg?v=3965-t14" alt="Ons Kouki, ICT Engineer. Idea to production: think it, design it, build it, train it, ship it, scale it." width="100%"></picture>
 
 <p align="center">
   <a href="https://onskouki.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/button-twin-dark.svg?v=3965-t14"><img src="https://raw.githubusercontent.com/OnsKoukiPro/OnsKoukiPro/main/assets/button-twin-light.svg?v=3965-t14" alt="Meet my digital twin" width="230"></picture></a>
